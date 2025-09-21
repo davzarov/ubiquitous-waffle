@@ -1,9 +1,9 @@
 import {
   Calendar,
-  DollarSign,
   Edit,
   Package,
   Plus,
+  Receipt,
   Search,
   ShoppingCart,
   Trash2,
@@ -44,11 +44,11 @@ export const PurchasesPage: React.FC = () => {
       <div className="p-4 border-b">
         <div className="flex justify-between items-center mb-4">
           <h1 className="text-2xl font-bold text-gray-900">
-            Purchase Management
+            Gestión de Compras
           </h1>
           <button className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
             <Plus size={16} />
-            New Purchase Order
+            Nueva Orden de Compra
           </button>
         </div>
 
@@ -61,7 +61,7 @@ export const PurchasesPage: React.FC = () => {
             />
             <input
               type="text"
-              placeholder="Search by order number or supplier..."
+              placeholder="Buscar por número de pedido o proveedor..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -126,22 +126,20 @@ export const PurchasesPage: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Calendar size={16} />
-                  <span>
-                    Ordered: {purchase.orderDate.toLocaleDateString()}
-                  </span>
+                  <span>Pedido: {purchase.orderDate.toLocaleDateString()}</span>
                 </div>
                 {purchase.deliveryDate && (
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <Package size={16} />
                     <span>
-                      Delivery: {purchase.deliveryDate.toLocaleDateString()}
+                      Entregado: {purchase.deliveryDate.toLocaleDateString()}
                     </span>
                   </div>
                 )}
                 <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <DollarSign size={16} />
+                  <Receipt size={16} />
                   <span className="font-semibold">
-                    ${purchase.total.toFixed(2)}
+                    ₲ {purchase.total.toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -160,7 +158,7 @@ export const PurchasesPage: React.FC = () => {
                         {item.ingredient} - {item.quantity} {item.unit}
                       </span>
                       <span className="text-gray-600">
-                        ${item.unitPrice.toFixed(2)} × {item.quantity} = $
+                        ₲ {item.unitPrice.toFixed(2)} × {item.quantity} = ₲{" "}
                         {item.total.toFixed(2)}
                       </span>
                     </div>
@@ -168,11 +166,11 @@ export const PurchasesPage: React.FC = () => {
                 </div>
                 <div className="mt-3 pt-3 border-t flex justify-between text-sm">
                   <span className="text-gray-600">
-                    Subtotal: ${purchase.subtotal.toFixed(2)} + Tax: $
+                    Subtotal: ₲ {purchase.subtotal.toFixed(2)} + Tax: ₲{" "}
                     {purchase.tax.toFixed(2)}
                   </span>
                   <span className="font-semibold text-gray-900">
-                    Total: ${purchase.total.toFixed(2)}
+                    Total: ₲ {purchase.total.toFixed(2)}
                   </span>
                 </div>
               </div>

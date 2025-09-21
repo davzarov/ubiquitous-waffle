@@ -41,11 +41,11 @@ export const IngredientsPage: React.FC = () => {
       <div className="p-4 border-b">
         <div className="flex justify-between items-center mb-4">
           <h1 className="text-2xl font-bold text-gray-900">
-            Ingredient Management
+            Gestion de Ingredientes
           </h1>
           <button className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
             <Plus size={16} />
-            Add Ingredient
+            Añadir Ingrediente
           </button>
         </div>
 
@@ -58,7 +58,7 @@ export const IngredientsPage: React.FC = () => {
             />
             <input
               type="text"
-              placeholder="Search ingredients or suppliers..."
+              placeholder="Buscar ingrediente o proveedor..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -71,7 +71,7 @@ export const IngredientsPage: React.FC = () => {
           >
             {categories.map((category) => (
               <option key={category} value={category}>
-                {category === "all" ? "All Categories" : category}
+                {category === "all" ? "Todas" : category}
               </option>
             ))}
           </select>
@@ -86,25 +86,25 @@ export const IngredientsPage: React.FC = () => {
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Ingredient
+                    Ingrediente
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Category
+                    Categoría
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Stock
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Unit Cost
+                    Costo Unitario
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Supplier
+                    Proveedor
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Last Restocked
+                    Última reposición
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
+                    Acciones
                   </th>
                 </tr>
               </thead>
@@ -150,14 +150,14 @@ export const IngredientsPage: React.FC = () => {
                         </div>
                       </td>
                       <td className="px-4 py-3 text-sm text-gray-900">
-                        ${ingredient.unitCost.toFixed(2)}
+                        ₲ {ingredient.unitCost.toFixed(2)}
                       </td>
                       <td className="px-4 py-3 text-sm text-gray-900">
                         {ingredient.supplier}
                       </td>
                       <td className="px-4 py-3 text-sm text-gray-500">
                         {ingredient.lastRestocked?.toLocaleDateString() ||
-                          "Never"}
+                          "Nunca"}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex gap-2">

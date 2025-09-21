@@ -1,4 +1,4 @@
-import { ChefHat, DollarSign, Edit, Plus, Search, Trash2 } from "lucide-react";
+import { ChefHat, Edit, Plus, Search, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 import { sampleProducts } from "../../samples";
 import { Product } from "../../types";
@@ -34,10 +34,10 @@ export const MenuPage: React.FC = () => {
       {/* Header */}
       <div className="p-4 border-b">
         <div className="flex justify-between items-center mb-4">
-          <h1 className="text-2xl font-bold text-gray-900">Menu Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Gestión de Menú</h1>
           <button className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
             <Plus size={16} />
-            Add Menu Item
+            Añadir Menú
           </button>
         </div>
 
@@ -50,7 +50,7 @@ export const MenuPage: React.FC = () => {
             />
             <input
               type="text"
-              placeholder="Search menu items..."
+              placeholder="Buscar ítem de menú..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -63,7 +63,7 @@ export const MenuPage: React.FC = () => {
           >
             {categories.map((category) => (
               <option key={category} value={category}>
-                {category === "all" ? "All Categories" : category}
+                {category === "all" ? "Todas" : category}
               </option>
             ))}
           </select>
@@ -104,7 +104,7 @@ export const MenuPage: React.FC = () => {
         {filteredItems.length === 0 && (
           <div className="text-center py-12">
             <ChefHat className="mx-auto text-gray-400 mb-4" size={48} />
-            <p className="text-gray-600">No menu items found</p>
+            <p className="text-gray-600">No se encontraron ítems de menú</p>
           </div>
         )}
       </div>
@@ -140,8 +140,7 @@ const MenuItemCard: React.FC<{ item: Product }> = ({ item }) => {
 
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1 text-green-600 font-semibold">
-          <DollarSign size={16} />
-          <span>{item.price.toFixed(2)}</span>
+          <span>₲ {item.price.toFixed(2)}</span>
         </div>
         <span
           className={`px-2 py-1 text-xs font-medium rounded-full ${
@@ -150,7 +149,7 @@ const MenuItemCard: React.FC<{ item: Product }> = ({ item }) => {
               : "bg-red-100 text-red-800"
           }`}
         >
-          {item.inStock ? "Available" : "Out of Stock"}
+          {item.inStock ? "Disponible" : "Agotado"}
         </span>
       </div>
     </div>

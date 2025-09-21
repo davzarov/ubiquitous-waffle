@@ -30,11 +30,11 @@ export const CustomersPage: React.FC = () => {
       <div className="p-4 border-b">
         <div className="flex justify-between items-center mb-4">
           <h1 className="text-2xl font-bold text-gray-900">
-            Customer Management
+            Gestión de Clientes
           </h1>
           <button className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
             <Plus size={16} />
-            Add Customer
+            Añadir Cliente
           </button>
         </div>
 
@@ -46,7 +46,7 @@ export const CustomersPage: React.FC = () => {
           />
           <input
             type="text"
-            placeholder="Search customers by name, email, or phone..."
+            placeholder="Buscar clientes por nombre, email o teléfono..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"

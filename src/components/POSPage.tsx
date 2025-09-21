@@ -282,7 +282,7 @@ export const POSPage: React.FC = () => {
             <h1 className="text-lg font-bold text-gray-900">Punto de Ventas</h1>
             <div className="flex items-center gap-2 text-sm text-gray-600">
               <Receipt size={14} />
-              <span>Order #{Date.now().toString().slice(-6)}</span>
+              <span>Pedido #{Date.now().toString().slice(-6)}</span>
             </div>
           </div>
         </div>

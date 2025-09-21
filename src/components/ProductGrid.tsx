@@ -122,7 +122,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
                       : "bg-red-100 text-red-800"
                   }`}
                 >
-                  {product.inStock ? "En stock" : "Agotado"}
+                  {product.inStock ? "Disponible" : "Agotado"}
                 </span>
                 <button
                   onClick={() => onAddToOrder(product)}

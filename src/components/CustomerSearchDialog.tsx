@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { X, Search, User, Plus, Edit, Trash2, Loader2 } from "lucide-react";
+import { Edit, Loader2, Plus, Search, Trash2, User, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import { Customer } from "../types";
 
 interface CustomerSearchDialogProps {
@@ -83,7 +83,7 @@ export const CustomerSearchDialog: React.FC<CustomerSearchDialogProps> = ({
         <div className="p-4 border-b flex-shrink-0">
           <div className="flex justify-between items-center mb-3">
             <h2 className="text-lg font-semibold text-gray-800">
-              Select Customer
+              Seleccionar Cliente
             </h2>
             <button
               onClick={handleClose}
@@ -101,7 +101,7 @@ export const CustomerSearchDialog: React.FC<CustomerSearchDialogProps> = ({
             />
             <input
               type="text"
-              placeholder="Search customers by name, email, or phone..."
+              placeholder="Buscar cliente por nombre, email o teléfono..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
@@ -116,13 +116,13 @@ export const CustomerSearchDialog: React.FC<CustomerSearchDialogProps> = ({
             <div className="flex flex-col items-center justify-center h-full text-gray-500">
               <User size={48} className="mb-3 text-gray-300" />
               <p className="text-sm text-center px-4">
-                Start typing to search for existing customers
+                Empieza a escribir para buscar clientes existentes
               </p>
             </div>
           ) : isLoading ? (
             <div className="flex flex-col items-center justify-center h-full text-gray-500">
               <Loader2 size={32} className="mb-3 text-blue-500 animate-spin" />
-              <p className="text-sm">Searching customers...</p>
+              <p className="text-sm">Buscando cliente...</p>
             </div>
           ) : hasSearched ? (
             searchResults.length > 0 ? (
@@ -178,14 +178,15 @@ export const CustomerSearchDialog: React.FC<CustomerSearchDialogProps> = ({
               <div className="flex flex-col items-center justify-center h-full text-gray-500 p-4">
                 <User size={48} className="mb-3 text-gray-300" />
                 <p className="text-sm text-center mb-4">
-                  No customers found matching "{searchTerm}"
+                  No se han encontrado clientes que coincidan con su búsqueda "
+                  {searchTerm}"
                 </p>
                 <button
                   onClick={handleAddCustomer}
                   className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors text-sm"
                 >
                   <Plus size={16} />
-                  Add New Customer
+                  Añadir Nuevo Cliente
                 </button>
               </div>
             )
@@ -200,7 +201,7 @@ export const CustomerSearchDialog: React.FC<CustomerSearchDialogProps> = ({
               className="w-full flex items-center justify-center gap-2 bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors text-sm"
             >
               <Plus size={16} />
-              Add New Customer
+              Añadir Nuevo Cliente
             </button>
           </div>
         )}

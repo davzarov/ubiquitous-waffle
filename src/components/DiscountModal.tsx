@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import { Discount } from "../types";
 
 interface DiscountModalProps {
@@ -69,7 +69,7 @@ export const DiscountModal: React.FC<DiscountModalProps> = ({
       <div className="bg-white rounded-lg p-4 w-full max-w-md max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-semibold">
-            {discount ? "Edit Discount" : "Add New Discount"}
+            {discount ? "Modificar Descuento" : "Añadir Nuevo Descuento"}
           </h2>
           <button
             onClick={onClose}
@@ -82,7 +82,7 @@ export const DiscountModal: React.FC<DiscountModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1">
-              Discount Name *
+              Motivo o Nombre *
             </label>
             <input
               type="text"
@@ -99,7 +99,7 @@ export const DiscountModal: React.FC<DiscountModalProps> = ({
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Type *
+                Tipo *
               </label>
               <select
                 value={formData.type}
@@ -111,13 +111,13 @@ export const DiscountModal: React.FC<DiscountModalProps> = ({
                 }
                 className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
               >
-                <option value="percentage">Percentage (%)</option>
-                <option value="fixed">Fixed Amount ($)</option>
+                <option value="percentage">Porcentaje (%)</option>
+                <option value="fixed">Monto Fijo (₲)</option>
               </select>
             </div>
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Value *
+                Valor *
               </label>
               <input
                 type="number"
@@ -140,7 +140,7 @@ export const DiscountModal: React.FC<DiscountModalProps> = ({
 
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1">
-              Description
+              Descripción
             </label>
             <textarea
               value={formData.description}
@@ -149,14 +149,14 @@ export const DiscountModal: React.FC<DiscountModalProps> = ({
               }
               rows={2}
               className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
-              placeholder="Optional description..."
+              placeholder="Descripción opcional..."
             />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Min Order Amount
+                Importe mínimo del pedido
               </label>
               <input
                 type="number"
@@ -175,7 +175,7 @@ export const DiscountModal: React.FC<DiscountModalProps> = ({
             </div>
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Max Discount Amount
+                Importe máximo del pedido
               </label>
               <input
                 type="number"
@@ -208,7 +208,7 @@ export const DiscountModal: React.FC<DiscountModalProps> = ({
               htmlFor="isActive"
               className="text-xs font-medium text-gray-700"
             >
-              Active Discount
+              Activar Descuento
             </label>
           </div>
 
@@ -218,13 +218,13 @@ export const DiscountModal: React.FC<DiscountModalProps> = ({
               onClick={onClose}
               className="flex-1 px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors text-sm"
             >
-              Cancel
+              Cancelar
             </button>
             <button
               type="submit"
               className="flex-1 px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm"
             >
-              {discount ? "Update" : "Add"} Discount
+              {discount ? "Modificar" : "Añadir"} Descuento
             </button>
           </div>
         </form>

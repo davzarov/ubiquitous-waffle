@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import { Customer } from "../types";
 
 interface CustomerModalProps {
@@ -58,7 +58,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
       <div className="bg-white rounded-lg p-6 w-full max-w-md">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-xl font-semibold">
-            {customer ? "Edit Customer" : "Add New Customer"}
+            {customer ? "Modificar Cliente" : "Añadir Nuevo Cliente"}
           </h2>
           <button
             onClick={onClose}
@@ -71,7 +71,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Full Name *
+              Nombre Completo *
             </label>
             <input
               type="text"
@@ -100,7 +100,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Phone
+              Teléfono
             </label>
             <input
               type="tel"
@@ -114,7 +114,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Address
+              Dirección
             </label>
             <textarea
               value={formData.address}
@@ -128,7 +128,7 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Notes
+              Notas
             </label>
             <textarea
               value={formData.notes}
@@ -146,13 +146,13 @@ export const CustomerModal: React.FC<CustomerModalProps> = ({
               onClick={onClose}
               className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             >
-              Cancel
+              Cancelar
             </button>
             <button
               type="submit"
               className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
-              {customer ? "Update" : "Add"} Customer
+              {customer ? "Modificar" : "Añadir"} Cliente
             </button>
           </div>
         </form>

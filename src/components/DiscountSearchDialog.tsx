@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { X, Search, Percent, Plus, Edit, Trash2, Loader2 } from "lucide-react";
+import { Edit, Loader2, Percent, Plus, Search, Trash2, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import { Discount } from "../types";
 
 interface DiscountSearchDialogProps {
@@ -84,7 +84,7 @@ export const DiscountSearchDialog: React.FC<DiscountSearchDialogProps> = ({
         <div className="p-3 border-b flex-shrink-0">
           <div className="flex justify-between items-center mb-2">
             <h2 className="text-lg font-semibold text-gray-800">
-              Select Discount
+              Seleccionar Descuento
             </h2>
             <button
               onClick={handleClose}
@@ -101,7 +101,7 @@ export const DiscountSearchDialog: React.FC<DiscountSearchDialogProps> = ({
             />
             <input
               type="text"
-              placeholder="Search discounts..."
+              placeholder="Buscar descuentos..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-7 pr-2 py-1.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
@@ -115,7 +115,7 @@ export const DiscountSearchDialog: React.FC<DiscountSearchDialogProps> = ({
           {isLoading ? (
             <div className="flex flex-col items-center justify-center h-full text-gray-500">
               <Loader2 size={28} className="mb-2 text-blue-500 animate-spin" />
-              <p className="text-sm">Searching discounts...</p>
+              <p className="text-sm">Buscando descuentos...</p>
             </div>
           ) : searchResults.length > 0 ? (
             <div className="p-2">
@@ -183,14 +183,15 @@ export const DiscountSearchDialog: React.FC<DiscountSearchDialogProps> = ({
             <div className="flex flex-col items-center justify-center h-full text-gray-500 p-3">
               <Percent size={40} className="mb-2 text-gray-300" />
               <p className="text-sm text-center mb-3">
-                No active discounts found matching "{searchTerm}"
+                No se encontraron descuentos activos que coincidan con su
+                búsqueda "{searchTerm}"
               </p>
               <button
                 onClick={handleAddDiscount}
                 className="flex items-center gap-1 bg-blue-600 text-white px-3 py-1.5 rounded-md hover:bg-blue-700 transition-colors text-sm"
               >
                 <Plus size={14} />
-                Add New Discount
+                Añadir Nuevo Descuento
               </button>
             </div>
           ) : (
@@ -198,8 +199,8 @@ export const DiscountSearchDialog: React.FC<DiscountSearchDialogProps> = ({
               <Percent size={40} className="mb-2 text-gray-300" />
               <p className="text-sm text-center px-3">
                 {searchResults.length === 0
-                  ? "No active discounts available"
-                  : "Select a discount to apply"}
+                  ? "No hay descuentos activos disponibles"
+                  : "Seleccione un descuento a aplicar"}
               </p>
             </div>
           )}
@@ -212,7 +213,7 @@ export const DiscountSearchDialog: React.FC<DiscountSearchDialogProps> = ({
             className="w-full flex items-center justify-center gap-1 bg-green-600 text-white py-1.5 rounded-md hover:bg-green-700 transition-colors text-sm"
           >
             <Plus size={14} />
-            Add New Discount
+            Añadir Nuevo Descuento
           </button>
         </div>
       </div>

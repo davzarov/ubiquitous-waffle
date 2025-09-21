@@ -50,11 +50,11 @@ export const SuppliersPage: React.FC = () => {
       <div className="p-4 border-b">
         <div className="flex justify-between items-center mb-4">
           <h1 className="text-2xl font-bold text-gray-900">
-            Supplier Management
+            Gestión de Proveedores
           </h1>
           <button className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
             <Plus size={16} />
-            Add Supplier
+            Añadir Proveedor
           </button>
         </div>
 
@@ -67,7 +67,7 @@ export const SuppliersPage: React.FC = () => {
             />
             <input
               type="text"
-              placeholder="Search suppliers by name, contact, or category..."
+              placeholder="Buscar proveedor por nombre, contacto o categoría..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -80,7 +80,7 @@ export const SuppliersPage: React.FC = () => {
           >
             {categories.map((category) => (
               <option key={category} value={category}>
-                {category === "all" ? "All Categories" : category}
+                {category === "all" ? "Todas" : category}
               </option>
             ))}
           </select>
@@ -140,13 +140,13 @@ export const SuppliersPage: React.FC = () => {
                   <span className="text-gray-600 ml-1">{supplier.rating}</span>
                 </div>
                 <span className="text-gray-600">
-                  {supplier.totalOrders} orders
+                  {supplier.totalOrders} pedidos
                 </span>
               </div>
 
               <div className="mt-3 pt-3 border-t text-xs text-gray-500">
-                Contact: {supplier.contactPerson} • Last order:{" "}
-                {supplier.lastOrderDate?.toLocaleDateString() || "Never"}
+                Contacto: {supplier.contactPerson} • Última orden:{" "}
+                {supplier.lastOrderDate?.toLocaleDateString() || "Nunca"}
               </div>
             </div>
           ))}
@@ -155,7 +155,7 @@ export const SuppliersPage: React.FC = () => {
         {filteredSuppliers.length === 0 && (
           <div className="text-center py-12">
             <Truck className="mx-auto text-gray-400 mb-4" size={48} />
-            <p className="text-gray-600">No suppliers found</p>
+            <p className="text-gray-600">No se encontraron proveedores</p>
           </div>
         )}
       </div>
