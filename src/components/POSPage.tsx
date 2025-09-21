@@ -1,6 +1,6 @@
 import { Receipt } from "lucide-react";
-import React, { useState } from "react";
-import { sampleCustomers, sampleDiscounts, sampleProducts } from "../samples";
+import React, { useEffect, useState } from "react";
+import { sampleCustomers, sampleDiscounts } from "../samples";
 import { Customer, Discount, OrderItem, OrderType, Product } from "../types";
 import { CheckoutPanel } from "./CheckoutPanel";
 import { CustomerModal } from "./CustomerModal";
@@ -10,7 +10,7 @@ import { ProductGrid } from "./ProductGrid";
 import { ProductModal } from "./ProductModal";
 
 export const POSPage: React.FC = () => {
-  const [products, setProducts] = useState<Product[]>(sampleProducts);
+  const [products, setProducts] = useState<Product[]>([]);
   const [customers, setCustomers] = useState<Customer[]>(sampleCustomers);
   const [discounts, setDiscounts] = useState<Discount[]>(
     sampleDiscounts as Discount[]
@@ -86,6 +86,26 @@ export const POSPage: React.FC = () => {
   const discountedSubtotal = subtotal - discountAmount;
   const tax = discountedSubtotal * taxRate;
   const total = discountedSubtotal + tax;
+
+  const getProducts = () => {
+    fetch("data.json", {
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    })
+      .then(function (response) {
+        console.log(response);
+        return response.json();
+      })
+      .then(function (data) {
+        setProducts(data);
+      });
+  };
+
+  useEffect(() => {
+    getProducts();
+  }, []);
 
   // Product management
   const handleAddProduct = () => {
@@ -240,7 +260,7 @@ export const POSPage: React.FC = () => {
   };
 
   const handleClearOrder = () => {
-    if (confirm("Are you sure you want to clear the entire order?")) {
+    if (confirm("¿Estás seguro de que quieres borrar todo el pedido?")) {
       setOrderItems([]);
     }
   };
@@ -258,8 +278,8 @@ export const POSPage: React.FC = () => {
       total,
     };
 
-    console.log("Processing order:", orderData);
-    alert("Order processed successfully!");
+    console.log("Procesando pedido:", orderData);
+    alert("El pedido fue procesado exitosamente!");
 
     // Reset order
     setOrderItems([]);

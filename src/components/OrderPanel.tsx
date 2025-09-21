@@ -57,7 +57,8 @@ export const OrderPanel: React.FC<OrderPanelProps> = ({
                       {item.product.name}
                     </h3>
                     <p className="text-xs text-gray-600">
-                      ₲ {item.product.price.toFixed(2)} c/u
+                      {/* ₲ {item.product.price.toFixed(2)} c/u */}₲{" "}
+                      {item.product.price} c/u
                     </p>
                   </div>
                   <button
@@ -91,7 +92,8 @@ export const OrderPanel: React.FC<OrderPanelProps> = ({
                     </button>
                   </div>
                   <span className="font-semibold text-sm text-green-600">
-                    ₲ {(item.product.price * item.quantity).toFixed(2)}
+                    {/* ₲ {(item.product.price * item.quantity).toFixed(2)} */}₲{" "}
+                    {item.product.price * item.quantity}
                   </span>
                 </div>
 
@@ -111,21 +113,30 @@ export const OrderPanel: React.FC<OrderPanelProps> = ({
           <div className="space-y-1">
             <div className="flex justify-between text-xs">
               <span>Subtotal:</span>
-              <span>₲ {subtotal.toFixed(2)}</span>
+              <span>
+                {/* ₲ {subtotal.toFixed(2)} */}₲ {subtotal}
+              </span>
             </div>
             <div className="flex justify-between text-xs">
               <span>IVA 10%:</span>
-              <span>₲ {tax.toFixed(2)}</span>
+              <span>
+                {/* ₲ {tax.toFixed(2)} */}₲ {tax}
+              </span>
             </div>
             {selectedDiscount && discount > 0 && (
               <div className="flex justify-between text-xs text-green-600">
                 <span>Descuento ({selectedDiscount.name}):</span>
-                <span>-₲ {discount.toFixed(2)}</span>
+                <span>
+                  {/* -₲ {discount.toFixed(2)} */}
+                  -₲ {discount}
+                </span>
               </div>
             )}
             <div className="flex justify-between text-sm font-semibold border-t pt-1">
               <span>Total:</span>
-              <span className="text-green-600">₲ {total.toFixed(2)}</span>
+              <span className="text-green-600">
+                {/* ₲ {total.toFixed(2)} */}₲ {total}
+              </span>
             </div>
           </div>
         </div>

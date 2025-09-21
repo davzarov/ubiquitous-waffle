@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import { Product } from "../types";
 
 interface ProductModalProps {
@@ -58,7 +58,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       <div className="bg-white rounded-lg p-6 w-full max-w-md">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-xl font-semibold">
-            {product ? "Edit Product" : "Add New Product"}
+            {product ? "Modificar Producto" : "Añadir Nuevo Producto"}
           </h2>
           <button
             onClick={onClose}
@@ -71,7 +71,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Product Name *
+              Nombre del Producto *
             </label>
             <input
               type="text"
@@ -86,7 +86,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Category *
+              Categoría *
             </label>
             <input
               type="text"
@@ -101,7 +101,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Price *
+              Precio *
             </label>
             <input
               type="number"
@@ -121,7 +121,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Description
+              Descripción
             </label>
             <textarea
               value={formData.description}
@@ -147,7 +147,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               htmlFor="inStock"
               className="text-sm font-medium text-gray-700"
             >
-              In Stock
+              Disponible
             </label>
           </div>
 
@@ -157,13 +157,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               onClick={onClose}
               className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             >
-              Cancel
+              Cancelar
             </button>
             <button
               type="submit"
               className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
-              {product ? "Update" : "Add"} Product
+              {product ? "Modificar" : "Añadir"} Producto
             </button>
           </div>
         </form>

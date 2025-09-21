@@ -89,7 +89,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
                     {product.category}
                   </p>
                   <p className="text-sm font-semibold text-green-600">
-                    ₲ {product.price.toFixed(2)}
+                    {/* ₲ {product.price.toFixed(2)} */}₲ {product.price}
                   </p>
                 </div>
                 <div className="flex gap-1 ml-2 flex-shrink-0">
