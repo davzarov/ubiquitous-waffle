@@ -1,6 +1,6 @@
+import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import React from "react";
-import { Minus, Plus, Trash2, ShoppingCart } from "lucide-react";
-import { OrderItem, Discount } from "../types";
+import { Discount, OrderItem } from "../types";
 
 interface OrderPanelProps {
   orderItems: OrderItem[];
@@ -29,13 +29,13 @@ export const OrderPanel: React.FC<OrderPanelProps> = ({
     <div className="bg-white border-r border-gray-200 h-full flex flex-col">
       <div className="p-3 border-b flex-shrink-0">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-800">Current Order</h2>
+          <h2 className="text-lg font-semibold text-gray-800">Pedido Actual</h2>
           {orderItems.length > 0 && (
             <button
               onClick={onClearOrder}
               className="text-red-600 hover:text-red-700 transition-colors text-xs"
             >
-              Clear All
+              Borrar Todo
             </button>
           )}
         </div>
@@ -45,7 +45,7 @@ export const OrderPanel: React.FC<OrderPanelProps> = ({
         {orderItems.length === 0 ? (
           <div className="text-center py-8">
             <ShoppingCart className="mx-auto text-gray-400 mb-3" size={40} />
-            <p className="text-gray-600 text-sm">No items in order</p>
+            <p className="text-gray-600 text-sm">No hay items en el pedido</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -57,7 +57,7 @@ export const OrderPanel: React.FC<OrderPanelProps> = ({
                       {item.product.name}
                     </h3>
                     <p className="text-xs text-gray-600">
-                      ${item.product.price.toFixed(2)} each
+                      ₲ {item.product.price.toFixed(2)} c/u
                     </p>
                   </div>
                   <button
@@ -91,7 +91,7 @@ export const OrderPanel: React.FC<OrderPanelProps> = ({
                     </button>
                   </div>
                   <span className="font-semibold text-sm text-green-600">
-                    ${(item.product.price * item.quantity).toFixed(2)}
+                    ₲ {(item.product.price * item.quantity).toFixed(2)}
                   </span>
                 </div>
 
@@ -111,21 +111,21 @@ export const OrderPanel: React.FC<OrderPanelProps> = ({
           <div className="space-y-1">
             <div className="flex justify-between text-xs">
               <span>Subtotal:</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>₲ {subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-xs">
-              <span>Tax:</span>
-              <span>${tax.toFixed(2)}</span>
+              <span>IVA 10%:</span>
+              <span>₲ {tax.toFixed(2)}</span>
             </div>
             {selectedDiscount && discount > 0 && (
               <div className="flex justify-between text-xs text-green-600">
-                <span>Discount ({selectedDiscount.name}):</span>
-                <span>-${discount.toFixed(2)}</span>
+                <span>Descuento ({selectedDiscount.name}):</span>
+                <span>-₲ {discount.toFixed(2)}</span>
               </div>
             )}
             <div className="flex justify-between text-sm font-semibold border-t pt-1">
               <span>Total:</span>
-              <span className="text-green-600">${total.toFixed(2)}</span>
+              <span className="text-green-600">₲ {total.toFixed(2)}</span>
             </div>
           </div>
         </div>

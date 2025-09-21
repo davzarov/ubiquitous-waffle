@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Sidebar } from "./components/Sidebar";
 import { POSPage } from "./components/POSPage";
 import { UsersPage } from "./components/pages/UsersPage";

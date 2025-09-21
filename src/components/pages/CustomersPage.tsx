@@ -1,21 +1,27 @@
-import React, { useState } from 'react';
-import { Plus, Search, Edit, Trash2, User, Phone, Mail, MapPin } from 'lucide-react';
-import { Customer } from '../../types';
+import {
+  Edit,
+  Mail,
+  MapPin,
+  Phone,
+  Plus,
+  Search,
+  Trash2,
+  User,
+} from "lucide-react";
+import React, { useState } from "react";
+import { sampleCustomers } from "../../samples";
+import { Customer } from "../../types";
 
 export const CustomersPage: React.FC = () => {
-  const [customers, setCustomers] = useState<Customer[]>([
-    { id: '1', name: 'John Doe', email: 'john@example.com', phone: '(555) 123-4567', address: '123 Main St, City, State' },
-    { id: '2', name: 'Jane Smith', email: 'jane@example.com', phone: '(555) 987-6543', address: '456 Oak Ave, City, State' },
-    { id: '3', name: 'Bob Johnson', email: 'bob@example.com', phone: '(555) 555-0123', address: '789 Pine Rd, City, State' },
-    { id: '4', name: 'Alice Brown', email: 'alice@example.com', phone: '(555) 444-0987', address: '321 Elm St, City, State' },
-  ]);
+  const [customers, _] = useState<Customer[]>(sampleCustomers);
+  const [searchTerm, setSearchTerm] = useState("");
 
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const filteredCustomers = customers.filter(customer =>
-    customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    (customer.email && customer.email.toLowerCase().includes(searchTerm.toLowerCase())) ||
-    (customer.phone && customer.phone.includes(searchTerm))
+  const filteredCustomers = customers.filter(
+    (customer) =>
+      customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (customer.email &&
+        customer.email.toLowerCase().includes(searchTerm.toLowerCase())) ||
+      (customer.phone && customer.phone.includes(searchTerm))
   );
 
   return (
@@ -23,7 +29,9 @@ export const CustomersPage: React.FC = () => {
       {/* Header */}
       <div className="p-4 border-b">
         <div className="flex justify-between items-center mb-4">
-          <h1 className="text-2xl font-bold text-gray-900">Customer Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Customer Management
+          </h1>
           <button className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
             <Plus size={16} />
             Add Customer
@@ -32,7 +40,10 @@ export const CustomersPage: React.FC = () => {
 
         {/* Search */}
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
+          <Search
+            className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+            size={16}
+          />
           <input
             type="text"
             placeholder="Search customers by name, email, or phone..."
@@ -46,8 +57,11 @@ export const CustomersPage: React.FC = () => {
       {/* Content */}
       <div className="flex-1 overflow-y-auto p-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filteredCustomers.map(customer => (
-            <div key={customer.id} className="bg-white border rounded-lg p-4 hover:shadow-md transition-shadow">
+          {filteredCustomers.map((customer) => (
+            <div
+              key={customer.id}
+              className="bg-white border rounded-lg p-4 hover:shadow-md transition-shadow"
+            >
               <div className="flex justify-between items-start mb-3">
                 <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
                   <User size={20} className="text-blue-600" />
@@ -62,22 +76,24 @@ export const CustomersPage: React.FC = () => {
                 </div>
               </div>
 
-              <h3 className="font-semibold text-gray-900 mb-2">{customer.name}</h3>
-              
+              <h3 className="font-semibold text-gray-900 mb-2">
+                {customer.name}
+              </h3>
+
               {customer.email && (
                 <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
                   <Mail size={14} />
                   <span className="truncate">{customer.email}</span>
                 </div>
               )}
-              
+
               {customer.phone && (
                 <div className="flex items-center gap-2 text-sm text-gray-600 mb-1">
                   <Phone size={14} />
                   <span>{customer.phone}</span>
                 </div>
               )}
-              
+
               {customer.address && (
                 <div className="flex items-start gap-2 text-sm text-gray-600">
                   <MapPin size={14} className="mt-0.5 flex-shrink-0" />

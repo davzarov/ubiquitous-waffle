@@ -1,16 +1,16 @@
-import React, { useState } from "react";
 import {
-  User,
-  MapPin,
-  Home,
-  Utensils,
   CreditCard,
-  Plus,
   Edit,
-  Trash2,
+  Home,
+  MapPin,
   Percent,
+  Plus,
+  Trash2,
+  User,
+  Utensils,
 } from "lucide-react";
-import { Customer, OrderItem, Discount } from "../types";
+import React, { useState } from "react";
+import { Customer, Discount, OrderItem, OrderType } from "../types";
 import { CustomerSearchDialog } from "./CustomerSearchDialog";
 import { DiscountSearchDialog } from "./DiscountSearchDialog";
 
@@ -28,8 +28,8 @@ interface CheckoutPanelProps {
   onEditDiscount: (discount: Discount) => void;
   onDeleteDiscount: (discountId: string) => void;
   orderItems: OrderItem[];
-  orderType: "takeout" | "delivery" | "dine-in";
-  onOrderTypeChange: (type: "takeout" | "delivery" | "dine-in") => void;
+  orderType: OrderType;
+  onOrderTypeChange: (type: OrderType) => void;
   orderDetails: {
     tableNumber?: string;
     deliveryAddress?: string;
@@ -68,28 +68,26 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
   const orderTypeOptions = [
     { value: "takeout", label: "Takeout", icon: Home },
     { value: "delivery", label: "Delivery", icon: MapPin },
-    { value: "dine-in", label: "Dine In", icon: Utensils },
+    { value: "dine-in", label: "Mesa", icon: Utensils },
   ];
 
   return (
     <div className="bg-white h-full flex flex-col">
       <div className="p-3 border-b flex-shrink-0">
-        <h2 className="text-lg font-semibold text-gray-800">Checkout</h2>
+        <h2 className="text-lg font-semibold text-gray-800">Pago</h2>
       </div>
 
       <div className="flex-1 overflow-y-auto p-2 space-y-3">
         {/* Customer Selection */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-medium text-gray-700">
-              Customer
-            </label>
+            <label className="text-xs font-medium text-gray-700">Cliente</label>
             <button
               onClick={onAddCustomer}
               className="flex items-center gap-1 text-blue-600 hover:text-blue-700 transition-colors text-xs"
             >
               <Plus size={12} />
-              Add Customer
+              Añadir Cliente
             </button>
           </div>
 
@@ -133,7 +131,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
               className="w-full flex items-center gap-2 p-2 border border-gray-300 rounded-md hover:border-gray-400 transition-colors text-sm"
             >
               <User size={16} />
-              <span className="text-gray-600">Select Customer</span>
+              <span className="text-gray-600">Seleccionar Cliente</span>
             </button>
           )}
         </div>
@@ -142,14 +140,14 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
         <div>
           <div className="flex items-center justify-between mb-1">
             <label className="text-xs font-medium text-gray-700">
-              Discount
+              Descuento
             </label>
             <button
               onClick={onAddDiscount}
               className="flex items-center gap-1 text-blue-600 hover:text-blue-700 transition-colors text-xs"
             >
               <Plus size={10} />
-              Add Discount
+              Añadir Descuento
             </button>
           </div>
 
@@ -201,7 +199,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
               className="w-full flex items-center gap-2 p-2 border border-gray-300 rounded-md hover:border-gray-400 transition-colors text-sm"
             >
               <Percent size={14} />
-              <span className="text-gray-600">Select Discount</span>
+              <span className="text-gray-600">Seleccionar Descuento</span>
             </button>
           )}
         </div>
@@ -209,7 +207,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
         {/* Order Type Selection */}
         <div>
           <label className="text-xs font-medium text-gray-700 mb-2 block">
-            Order Type
+            Tipo de pedido
           </label>
           <div className="grid grid-cols-3 gap-1">
             {orderTypeOptions.map((option) => {
@@ -237,7 +235,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
           {orderType === "dine-in" && (
             <div>
               <label className="text-xs font-medium text-gray-700 mb-1 block">
-                Table Number
+                Número de mesa
               </label>
               <input
                 type="text"
@@ -248,7 +246,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
                     tableNumber: e.target.value,
                   })
                 }
-                placeholder="Enter table number"
+                placeholder="Ingrese el número de mesa"
                 className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
               />
             </div>
@@ -258,7 +256,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
             <>
               <div>
                 <label className="text-xs font-medium text-gray-700 mb-1 block">
-                  Delivery Address
+                  Dirección de envío
                 </label>
                 <textarea
                   value={orderDetails.deliveryAddress || ""}
@@ -268,14 +266,14 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
                       deliveryAddress: e.target.value,
                     })
                   }
-                  placeholder="Enter delivery address"
+                  placeholder="Ingrese una dirección de envío"
                   rows={2}
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 />
               </div>
               <div>
                 <label className="text-xs font-medium text-gray-700 mb-1 block">
-                  Map Link (Optional)
+                  Enlace de mapa (opcional)
                 </label>
                 <input
                   type="url"
@@ -286,7 +284,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
                       mapLink: e.target.value,
                     })
                   }
-                  placeholder="Google Maps link or similar"
+                  placeholder="Enlace de Google Maps o similares"
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 />
               </div>
@@ -295,7 +293,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
 
           <div>
             <label className="text-xs font-medium text-gray-700 mb-1 block">
-              Special Instructions
+              Instrucciones adicionales
             </label>
             <textarea
               value={orderDetails.specialInstructions || ""}
@@ -305,7 +303,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
                   specialInstructions: e.target.value,
                 })
               }
-              placeholder="Any special instructions..."
+              placeholder="Ingrese algún detalle adicional del pedido"
               rows={2}
               className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
             />
@@ -321,7 +319,7 @@ export const CheckoutPanel: React.FC<CheckoutPanelProps> = ({
           className="w-full flex items-center justify-center gap-2 bg-green-600 text-white py-2.5 rounded-md hover:bg-green-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed font-medium text-sm"
         >
           <CreditCard size={16} />
-          Process Order - ${total.toFixed(2)}
+          Procesar Pedido (₲ {total.toFixed(2)})
         </button>
       </div>
 

@@ -1,133 +1,31 @@
-import React, { useState } from "react";
 import { Receipt } from "lucide-react";
-import { ProductGrid } from "./ProductGrid";
-import { OrderPanel } from "./OrderPanel";
+import React, { useState } from "react";
+import { sampleCustomers, sampleDiscounts, sampleProducts } from "../samples";
+import { Customer, Discount, OrderItem, OrderType, Product } from "../types";
 import { CheckoutPanel } from "./CheckoutPanel";
-import { ProductModal } from "./ProductModal";
 import { CustomerModal } from "./CustomerModal";
 import { DiscountModal } from "./DiscountModal";
-import { Product, Customer, OrderItem, Discount } from "../types";
+import { OrderPanel } from "./OrderPanel";
+import { ProductGrid } from "./ProductGrid";
+import { ProductModal } from "./ProductModal";
 
 export const POSPage: React.FC = () => {
-  // Sample data
-  const [products, setProducts] = useState<Product[]>([
-    {
-      id: "1",
-      name: "Margherita Pizza",
-      price: 12.99,
-      category: "Pizza",
-      description: "Fresh tomatoes, mozzarella, basil",
-      inStock: true,
-    },
-    {
-      id: "2",
-      name: "Pepperoni Pizza",
-      price: 14.99,
-      category: "Pizza",
-      description: "Pepperoni, mozzarella, tomato sauce",
-      inStock: true,
-    },
-    {
-      id: "3",
-      name: "Caesar Salad",
-      price: 8.99,
-      category: "Salads",
-      description: "Romaine lettuce, parmesan, croutons",
-      inStock: true,
-    },
-    {
-      id: "4",
-      name: "Chicken Wings",
-      price: 11.99,
-      category: "Appetizers",
-      description: "8 pieces with choice of sauce",
-      inStock: true,
-    },
-    {
-      id: "5",
-      name: "Coca Cola",
-      price: 2.99,
-      category: "Beverages",
-      description: "Chilled soft drink",
-      inStock: true,
-    },
-    {
-      id: "6",
-      name: "Garlic Bread",
-      price: 6.99,
-      category: "Appetizers",
-      description: "Toasted bread with garlic butter",
-      inStock: false,
-    },
-  ]);
-
-  const [customers, setCustomers] = useState<Customer[]>([
-    {
-      id: "1",
-      name: "John Doe",
-      email: "john@example.com",
-      phone: "(555) 123-4567",
-      address: "123 Main St, City, State",
-    },
-    {
-      id: "2",
-      name: "Jane Smith",
-      email: "jane@example.com",
-      phone: "(555) 987-6543",
-      address: "456 Oak Ave, City, State",
-    },
-  ]);
-
-  const [discounts, setDiscounts] = useState<Discount[]>([
-    {
-      id: "1",
-      name: "Student Discount",
-      type: "percentage",
-      value: 10,
-      description: "10% off for students",
-      isActive: true,
-      minOrderAmount: 15,
-    },
-    {
-      id: "2",
-      name: "Senior Discount",
-      type: "percentage",
-      value: 15,
-      description: "15% off for seniors 65+",
-      isActive: true,
-      minOrderAmount: 20,
-    },
-    {
-      id: "3",
-      name: "Happy Hour",
-      type: "fixed",
-      value: 5,
-      description: "$5 off during happy hour",
-      isActive: true,
-      minOrderAmount: 25,
-      maxDiscountAmount: 5,
-    },
-    {
-      id: "4",
-      name: "First Time Customer",
-      type: "percentage",
-      value: 20,
-      description: "20% off first order",
-      isActive: false,
-      minOrderAmount: 30,
-    },
-  ]);
-
+  const [products, setProducts] = useState<Product[]>(sampleProducts);
+  const [customers, setCustomers] = useState<Customer[]>(sampleCustomers);
+  const [discounts, setDiscounts] = useState<Discount[]>(
+    sampleDiscounts as Discount[]
+  );
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
     null
   );
+
   const [selectedDiscount, setSelectedDiscount] = useState<Discount | null>(
     null
   );
-  const [orderType, setOrderType] = useState<
-    "takeout" | "delivery" | "dine-in"
-  >("takeout");
+
+  const [orderType, setOrderType] = useState<OrderType>("takeout");
+
   const [orderDetails, setOrderDetails] = useState({
     tableNumber: "",
     deliveryAddress: "",
@@ -152,7 +50,7 @@ export const POSPage: React.FC = () => {
     (sum, item) => sum + item.product.price * item.quantity,
     0
   );
-  const taxRate = 0.08; // 8% tax
+  const taxRate = 0.1; // 10% tax
 
   // Calculate discount
   let discountAmount = 0;
@@ -219,7 +117,7 @@ export const POSPage: React.FC = () => {
   };
 
   const handleDeleteProduct = (productId: string) => {
-    if (confirm("Are you sure you want to delete this product?")) {
+    if (confirm("¿Está seguro de eliminar este producto?")) {
       setProducts((prev) => prev.filter((p) => p.id !== productId));
       setOrderItems((prev) =>
         prev.filter((item) => item.product.id !== productId)
@@ -257,7 +155,7 @@ export const POSPage: React.FC = () => {
   };
 
   const handleDeleteCustomer = (customerId: string) => {
-    if (confirm("Are you sure you want to delete this customer?")) {
+    if (confirm("¿Está seguro de eliminar este cliente?")) {
       setCustomers((prev) => prev.filter((c) => c.id !== customerId));
       if (selectedCustomer?.id === customerId) {
         setSelectedCustomer(null);
@@ -295,7 +193,7 @@ export const POSPage: React.FC = () => {
   };
 
   const handleDeleteDiscount = (discountId: string) => {
-    if (confirm("Are you sure you want to delete this discount?")) {
+    if (confirm("¿Está seguro de eliminar este descuento?")) {
       setDiscounts((prev) => prev.filter((d) => d.id !== discountId));
       if (selectedDiscount?.id === discountId) {
         setSelectedDiscount(null);
@@ -381,7 +279,7 @@ export const POSPage: React.FC = () => {
       <header className="bg-white shadow-sm border-b flex-shrink-0">
         <div className="px-2">
           <div className="flex justify-between items-center py-2">
-            <h1 className="text-lg font-bold text-gray-900">Point of Sale</h1>
+            <h1 className="text-lg font-bold text-gray-900">Punto de Ventas</h1>
             <div className="flex items-center gap-2 text-sm text-gray-600">
               <Receipt size={14} />
               <span>Order #{Date.now().toString().slice(-6)}</span>
@@ -394,7 +292,7 @@ export const POSPage: React.FC = () => {
       <main className="flex-1 flex overflow-hidden">
         <div className="flex-1 grid grid-cols-12 h-full">
           {/* Product Grid */}
-          <div className="col-span-6 border-r border-gray-200">
+          <div className="col-span-6 border-r border-gray-200 overflow-y-auto">
             <ProductGrid
               products={products}
               onAddToOrder={handleAddToOrder}

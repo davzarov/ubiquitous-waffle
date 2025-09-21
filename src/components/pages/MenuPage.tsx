@@ -1,34 +1,31 @@
-import React, { useState } from 'react';
-import { Plus, Search, Edit, Trash2, ChefHat, DollarSign, Clock } from 'lucide-react';
-import { Product } from '../../types';
+import { ChefHat, DollarSign, Edit, Plus, Search, Trash2 } from "lucide-react";
+import React, { useState } from "react";
+import { sampleProducts } from "../../samples";
+import { Product } from "../../types";
 
 export const MenuPage: React.FC = () => {
-  const [menuItems, setMenuItems] = useState<Product[]>([
-    { id: '1', name: 'Margherita Pizza', price: 12.99, category: 'Pizza', description: 'Fresh tomatoes, mozzarella, basil', inStock: true },
-    { id: '2', name: 'Pepperoni Pizza', price: 14.99, category: 'Pizza', description: 'Pepperoni, mozzarella, tomato sauce', inStock: true },
-    { id: '3', name: 'Caesar Salad', price: 8.99, category: 'Salads', description: 'Romaine lettuce, parmesan, croutons', inStock: true },
-    { id: '4', name: 'Chicken Wings', price: 11.99, category: 'Appetizers', description: '8 pieces with choice of sauce', inStock: true },
-    { id: '5', name: 'Coca Cola', price: 2.99, category: 'Beverages', description: 'Chilled soft drink', inStock: true },
-    { id: '6', name: 'Garlic Bread', price: 6.99, category: 'Appetizers', description: 'Toasted bread with garlic butter', inStock: false },
-    { id: '7', name: 'Spaghetti Carbonara', price: 16.99, category: 'Pasta', description: 'Creamy pasta with bacon and parmesan', inStock: true },
-    { id: '8', name: 'Tiramisu', price: 7.99, category: 'Desserts', description: 'Classic Italian dessert with coffee and mascarpone', inStock: true },
-  ]);
+  const [menuItems, _] = useState<Product[]>(sampleProducts);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const categories = [
+    "all",
+    ...new Set(menuItems.map((item) => item.category)),
+  ];
 
-  const categories = ['all', ...new Set(menuItems.map(item => item.category))];
-
-  const filteredItems = menuItems.filter(item => {
-    const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         (item.description && item.description.toLowerCase().includes(searchTerm.toLowerCase()));
-    const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+  const filteredItems = menuItems.filter((item) => {
+    const matchesSearch =
+      item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (item.description &&
+        item.description.toLowerCase().includes(searchTerm.toLowerCase()));
+    const matchesCategory =
+      selectedCategory === "all" || item.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
 
   const groupedItems = categories.reduce((acc, category) => {
-    if (category === 'all') return acc;
-    acc[category] = filteredItems.filter(item => item.category === category);
+    if (category === "all") return acc;
+    acc[category] = filteredItems.filter((item) => item.category === category);
     return acc;
   }, {} as Record<string, Product[]>);
 
@@ -47,7 +44,10 @@ export const MenuPage: React.FC = () => {
         {/* Search and Filter */}
         <div className="flex gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
+            <Search
+              className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              size={16}
+            />
             <input
               type="text"
               placeholder="Search menu items..."
@@ -61,9 +61,9 @@ export const MenuPage: React.FC = () => {
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
-            {categories.map(category => (
+            {categories.map((category) => (
               <option key={category} value={category}>
-                {category === 'all' ? 'All Categories' : category}
+                {category === "all" ? "All Categories" : category}
               </option>
             ))}
           </select>
@@ -72,29 +72,30 @@ export const MenuPage: React.FC = () => {
 
       {/* Content */}
       <div className="flex-1 overflow-y-auto p-4">
-        {selectedCategory === 'all' ? (
+        {selectedCategory === "all" ? (
           // Show grouped by category
           <div className="space-y-8">
-            {Object.entries(groupedItems).map(([category, items]) => (
-              items.length > 0 && (
-                <div key={category}>
-                  <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <ChefHat size={20} />
-                    {category}
-                  </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                    {items.map(item => (
-                      <MenuItemCard key={item.id} item={item} />
-                    ))}
+            {Object.entries(groupedItems).map(
+              ([category, items]) =>
+                items.length > 0 && (
+                  <div key={category}>
+                    <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                      <ChefHat size={20} />
+                      {category}
+                    </h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                      {items.map((item) => (
+                        <MenuItemCard key={item.id} item={item} />
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )
-            ))}
+                )
+            )}
           </div>
         ) : (
           // Show filtered items
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {filteredItems.map(item => (
+            {filteredItems.map((item) => (
               <MenuItemCard key={item.id} item={item} />
             ))}
           </div>
@@ -132,7 +133,9 @@ const MenuItemCard: React.FC<{ item: Product }> = ({ item }) => {
       </div>
 
       {item.description && (
-        <p className="text-sm text-gray-600 mb-3 line-clamp-2">{item.description}</p>
+        <p className="text-sm text-gray-600 mb-3 line-clamp-2">
+          {item.description}
+        </p>
       )}
 
       <div className="flex items-center justify-between">
@@ -140,12 +143,14 @@ const MenuItemCard: React.FC<{ item: Product }> = ({ item }) => {
           <DollarSign size={16} />
           <span>{item.price.toFixed(2)}</span>
         </div>
-        <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-          item.inStock 
-            ? 'bg-green-100 text-green-800' 
-            : 'bg-red-100 text-red-800'
-        }`}>
-          {item.inStock ? 'Available' : 'Out of Stock'}
+        <span
+          className={`px-2 py-1 text-xs font-medium rounded-full ${
+            item.inStock
+              ? "bg-green-100 text-green-800"
+              : "bg-red-100 text-red-800"
+          }`}
+        >
+          {item.inStock ? "Available" : "Out of Stock"}
         </span>
       </div>
     </div>

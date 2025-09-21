@@ -35,13 +35,13 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
     <div className="bg-white border-r border-gray-200 h-full flex flex-col">
       <div className="p-3 border-b flex-shrink-0">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-semibold text-gray-800">Products</h2>
+          <h2 className="text-lg font-semibold text-gray-800">Productos</h2>
           <button
             onClick={onAddProduct}
             className="flex items-center gap-1 bg-blue-600 text-white px-3 py-1.5 rounded-md hover:bg-blue-700 transition-colors text-sm"
           >
             <Plus size={16} />
-            Add Product
+            Añadir Producto
           </button>
         </div>
 
@@ -53,7 +53,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
             />
             <input
               type="text"
-              placeholder="Search products..."
+              placeholder="Buscar productos..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-8 pr-3 py-1.5 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
@@ -66,7 +66,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
           >
             {categories.map((category) => (
               <option key={category} value={category}>
-                {category === "all" ? "All Categories" : category}
+                {category === "all" ? "Todas" : category}
               </option>
             ))}
           </select>
@@ -89,7 +89,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
                     {product.category}
                   </p>
                   <p className="text-sm font-semibold text-green-600">
-                    ${product.price.toFixed(2)}
+                    ₲ {product.price.toFixed(2)}
                   </p>
                 </div>
                 <div className="flex gap-1 ml-2 flex-shrink-0">
@@ -122,7 +122,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
                       : "bg-red-100 text-red-800"
                   }`}
                 >
-                  {product.inStock ? "In Stock" : "Out of Stock"}
+                  {product.inStock ? "En stock" : "Agotado"}
                 </span>
                 <button
                   onClick={() => onAddToOrder(product)}
@@ -130,7 +130,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
                   className="flex items-center gap-1 bg-blue-600 text-white px-2 py-1 rounded-md hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed text-xs"
                 >
                   <Plus size={12} />
-                  Add
+                  Agregar
                 </button>
               </div>
             </div>
@@ -140,7 +140,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
         {filteredProducts.length === 0 && (
           <div className="text-center py-8">
             <Package className="mx-auto text-gray-400 mb-3" size={40} />
-            <p className="text-gray-600 text-sm">No products found</p>
+            <p className="text-gray-600 text-sm">No se encontraron productos</p>
           </div>
         )}
       </div>

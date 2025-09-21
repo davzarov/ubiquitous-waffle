@@ -1,16 +1,16 @@
-import React from "react";
 import {
   ChevronLeft,
   ChevronRight,
-  Store,
-  Users,
-  UserCheck,
-  Package,
-  Truck,
-  ShoppingCart,
-  Menu as MenuIcon,
   Home,
+  Menu as MenuIcon,
+  Package,
+  ShoppingCart,
+  Store,
+  Truck,
+  UserCheck,
+  Users,
 } from "lucide-react";
+import React from "react";
 
 interface SidebarProps {
   isCollapsed: boolean;
@@ -26,12 +26,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onPageChange,
 }) => {
   const navigationItems = [
-    { id: "pos", label: "Point of Sale", icon: Store },
-    { id: "users", label: "Users", icon: Users },
-    { id: "customers", label: "Customers", icon: UserCheck },
-    { id: "ingredients", label: "Ingredients", icon: Package },
-    { id: "suppliers", label: "Suppliers", icon: Truck },
-    { id: "purchases", label: "Purchases", icon: ShoppingCart },
+    { id: "pos", label: "Punto de Ventas", icon: Store },
+    { id: "users", label: "Usuarios", icon: Users },
+    { id: "customers", label: "Clientes", icon: UserCheck },
+    { id: "ingredients", label: "Inventario", icon: Package },
+    { id: "suppliers", label: "Proveedores", icon: Truck },
+    { id: "purchases", label: "Compras", icon: ShoppingCart },
     { id: "menu", label: "Menu", icon: MenuIcon },
   ];
 
@@ -47,7 +47,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {!isCollapsed && (
             <div className="flex items-center gap-2">
               <Home className="text-blue-400" size={20} />
-              <h1 className="font-bold text-sm">Restaurant POS</h1>
+              <h1 className="font-bold text-sm">Amilcar</h1>
             </div>
           )}
           <button
